@@ -12,6 +12,8 @@ import 'package:adamantium_player/widgets/scrolling_lyrics_text.dart';
 import 'package:adamantium_player/widgets/section_header.dart';
 import 'package:adamantium_player/widgets/trending_music.dart';
 import 'package:audio_service/audio_service.dart';
+// import 'package:audiotagger/audiotagger.dart';
+// import 'package:audiotagger/models/tag.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +29,8 @@ class SongScreen extends StatefulWidget {
 
 class _SongScreenState extends State<SongScreen> {
   late AudioPlayer _audioPlayer;
+  // final _tagger = Audiotagger();
+  // Tag? _currentMediaTag;
   late Stream<Duration> _positionStream;
   late Stream<Duration?> _durationStream;
 
@@ -51,13 +55,17 @@ class _SongScreenState extends State<SongScreen> {
         useLazyPreparation: true,
         shuffleOrder: DefaultShuffleOrder(),
         children: [
-          AudioSource.asset("assets/music/Glenn_Miller_In_The_Mood.mp3"),
-          AudioSource.asset("assets/music/Sonny_Rollins_St_Thomas.mp3"),
-          // AudioSource.file( "/storage/emulated/0/Music/exteraGram/Trip Lee - Billion Years.mp3")
+          // AudioSource.asset("assets/music/Glenn_Miller_In_The_Mood.mp3"),
+          // AudioSource.asset("assets/music/Sonny_Rollins_St_Thomas.mp3"),
+          // AudioSource.file( "/storage/emulated/0/Music/exteraGram/Trip Lee - Billion Years.mp3"),
+          AudioSource.file(
+              "/storage/emulated/0/Music/Nekogram/Sonny_Rollins_St_Thomas.mp3"),
         ]);
-    await _audioPlayer.setAudioSource(_playlist,
+    var h = await _audioPlayer.setAudioSource(_playlist,
         initialIndex: 0, initialPosition: Duration.zero);
-    // _currentMediaTag = await _tagger.readTags(path: _songs[_audioPlayer.currentIndex ?? 0]);
+    debugPrint(h.toString());
+    // _currentMediaTag =
+    //     await _tagger.readTags(path: _songs[_audioPlayer.currentIndex ?? 0]);
   }
 
   @override
@@ -139,8 +147,8 @@ class _SongScreenState extends State<SongScreen> {
                   image: DecorationImage(
                       image: AssetImage(widget.song.coverUrl),
                       // image: _currentMediaTag != null
-                      // ? AssetImage(_currentMediaTag?.artwork ?? "")
-                      // : AssetImage(widget.song.coverUrl),
+                      //     ? AssetImage(_currentMediaTag?.artwork ?? "")
+                      //     : AssetImage(widget.song.coverUrl),
                       fit: BoxFit.cover))),
           Container(
             padding: EdgeInsets.symmetric(

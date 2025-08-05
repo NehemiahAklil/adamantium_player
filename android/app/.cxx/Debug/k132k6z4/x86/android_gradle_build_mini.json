@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/usr/lib/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/atreides/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/atreides/Projects/fukugyō/adamantium_player/android/app/.cxx/Debug/k132k6z4/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/atreides/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/atreides/Projects/fukugyō/adamantium_player/android/app/.cxx/Debug/k132k6z4/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

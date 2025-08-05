@@ -26,7 +26,7 @@ jobs:
         run: |
           VERSION=$(grep 'version:' pubspec.yaml | awk '{print $2}' | tr -d '"')
           echo "VERSION=${VERSION}" >> $GITHUB_ENV
-          echo "APK_NAME=adamantium_player_v${VERSION}.apk" >> $GITHUB_ENV
+          echo "APK_NAME=adamantium_player_v${github.ref_name}.apk" >> $GITHUB_ENV
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -54,7 +54,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }} # Gets the pushed tag (e.g., v1.0.0)
           name: Adamantium Player ${{ github.ref_name }}
-          body: Adamantium Player Release ${{ env.VERSION }}
+          body: Adamantium Player Release ${{ github.ref_name}}
           files: release_assets/${{ env.APK_NAME }}
           #   files: |
           #     build/app/outputs/flutter-apk/app-release.apk

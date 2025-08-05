@@ -23,7 +23,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _requestPermission();
   }
 
   Future<void> _requestPermission() async {
@@ -45,45 +44,89 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final List<Song> songs = Song.songs;
     final List<Playlist> playlists = Playlist.playlists;
-    return Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.deepPurple.shade800.withValues(alpha: 0.8),
-                Colors.deepPurple.shade100.withValues(alpha: 0.8),
-              ]),
-        ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: CustomAppBar(),
-          extendBody: true,
-          bottomNavigationBar: const CustomNavigationBar(),
-          body: SingleChildScrollView(
-              child: Column(
-            children: [
-              const DiscoverMusic(),
-              TrendingMusic(songs: songs),
-              Container(
-                margin: EdgeInsets.only(bottom: 30.0),
-                padding: EdgeInsets.all(20.0),
-                child: Column(
-                  children: [
-                    const SectionHeader(title: 'Playlist'),
-                    ListView.builder(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.only(top: 20),
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: playlists.length,
-                        itemBuilder: (context, index) {
-                          return PlaylistCard(playlist: playlists[index]);
-                        }),
-                  ],
+    return _permissionGranted
+        ? Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.deepPurple.shade800.withValues(alpha: 0.8),
+                    Colors.deepPurple.shade100.withValues(alpha: 0.8),
+                  ]),
+            ),
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              appBar: CustomAppBar(),
+              extendBody: true,
+              bottomNavigationBar: const CustomNavigationBar(),
+              body: SingleChildScrollView(
+                  child: Column(
+                children: [
+                  const DiscoverMusic(),
+                  TrendingMusic(songs: songs),
+                  Container(
+                    margin: EdgeInsets.only(bottom: 30.0),
+                    padding: EdgeInsets.all(20.0),
+                    child: Column(
+                      children: [
+                        const SectionHeader(title: 'Playlist'),
+                        ListView.builder(
+                            shrinkWrap: true,
+                            padding: const EdgeInsets.only(top: 20),
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: playlists.length,
+                            itemBuilder: (context, index) {
+                              return PlaylistCard(playlist: playlists[index]);
+                            }),
+                      ],
+                    ),
+                  )
+                ],
+              )),
+            ))
+        : FutureBuilder(
+            future: _requestPermission(),
+            builder: (context, snapshot) => Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.deepPurple.shade800.withValues(alpha: 0.8),
+                        Colors.deepPurple.shade100.withValues(alpha: 0.8),
+                      ]),
                 ),
-              )
-            ],
-          )),
-        ));
+                child: Scaffold(
+                  backgroundColor: Colors.transparent,
+                  appBar: CustomAppBar(),
+                  extendBody: true,
+                  bottomNavigationBar: const CustomNavigationBar(),
+                  body: SingleChildScrollView(
+                      child: Column(
+                    children: [
+                      const DiscoverMusic(),
+                      TrendingMusic(songs: songs),
+                      Container(
+                        margin: EdgeInsets.only(bottom: 30.0),
+                        padding: EdgeInsets.all(20.0),
+                        child: Column(
+                          children: [
+                            const SectionHeader(title: 'Playlist'),
+                            ListView.builder(
+                                shrinkWrap: true,
+                                padding: const EdgeInsets.only(top: 20),
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: playlists.length,
+                                itemBuilder: (context, index) {
+                                  return PlaylistCard(
+                                      playlist: playlists[index]);
+                                }),
+                          ],
+                        ),
+                      )
+                    ],
+                  )),
+                )));
   }
 }

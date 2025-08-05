@@ -1,0 +1,2 @@
+/home/atreides/Projects/fukugyō/adamantium_player/android/app/.cxx/Debug/k132k6z4/x86/CMakeFiles/edit_cache.dir
+/home/atreides/Projects/fukugyō/adamantium_player/android/app/.cxx/Debug/k132k6z4/x86/CMakeFiles/rebuild_cache.dir
